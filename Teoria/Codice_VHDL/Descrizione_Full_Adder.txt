@@ -1,0 +1,26 @@
+--SI CONSIGLIA LA VISIONE CON NOTEPAD++ IMPOSTANDO COME LINGUAGGIO VHDL
+entity Full_Adder is
+	port(
+		A,B,Cin: in bit;
+		sum,cout: out bit;
+	);
+end Full_Adder;
+--Architettura standard del Full_Adder
+architecture rtl of Full_Adder is
+begin
+	--Calcolo della somma con i tre ingressi
+	sum <= A xor B xor Cin;
+	--Calcolo del riporto in uscita
+	cout <= (A and B) or (A and Cin) or (B and Cin);
+end rtl;
+--Architettura comportamentale
+architecture Behavioral of Full_Adder is
+begin
+	--somma ad 1 quando abbiamo un numero di 1 dispari in ingresso
+	sum <= A xor B xor Cin;
+	--Calcolo del riporto in maniera comportamentale
+	--Generate: sia A e B sono uno (A and B)
+	--Propagate: A e B sono diversi (A xor B) ed abbiamo un Cin
+	cout <= (A and B) or ((A xor B) and Cin);
+end Behavioral;
+

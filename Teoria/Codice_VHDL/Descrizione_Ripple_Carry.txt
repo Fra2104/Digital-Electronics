@@ -1,0 +1,42 @@
+--SI CONSIGLIA L'APERTURA CON NOTEPAD++ PER AVERE INDENTAZIONE ECC.
+--Scriviamo l'entità del nostro Ripple-Carry a 4 bit
+entity RCA4 is
+	port(
+		A,B: in bit_vector(3 downto 0); --Bit da sommare
+		cin: in bit; --Primo riporto
+		S: out bit_vector(3 downto 0); --Bit risultato
+		cout: out bit --Ultimo riporto
+		);
+end RCA4;
+--Scriviamo l'architettura della nostra entità
+architecture myRCA4 of RCA4 is
+	component Full_Adder --Richiamo il modulo Full_Adder scritto in precedenza
+		port (--Deve avere stesse porte del modulo originale
+			A,B,cin: in bit;
+			sum,cout: out bit
+			);
+	end component;
+	signal c: bit_vector(3 downto 1); --Vettore dei riporti interno, da propagare
+	begin
+		--Collego i Full_Adder tra di loro
+		FA0: Full_Adder port map(A(0),B(0),cin,S(0),C(1);
+		FA1: Full_Adder port map(A(1),B(1),C(1),S(1),C(2));
+		FA2: Full_Adder port map(A(2),B(2),C(2),S(2),C(3));
+		FA3: Full_Adder port map(A(3),B(3),C(3),S(3),cout);
+end myRCA4;
+--Possiamo riscrivere il tutto in maniera più composta con il for generate
+architecture myRCA4 of RCA4 is
+	component Full_Adder --Richiamo il modulo Full_Adder scritto in precedenza
+		port (--Deve avere stesse porte del modulo originale
+			A,B,cin: in bit;
+			sum,cout: out bit
+			);
+	end component;
+	signal c: bit_vector(4 downto 0); --Vettore dei riporti interno, da propagare
+	begin
+		C(0)<=cin; --Per inserire il primo riporto nel vettore di quelli interni
+		FAi: for i in 1 to 4 generate
+				Full_Adderi: Full_Adder port map (A(i-1),B(i-1),C(i-1),S(i-1),C(i));
+			end generate;
+		cout<=C(4); --Per propagare l'ultimo riporto
+end myRCA4;

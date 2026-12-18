@@ -1,0 +1,17 @@
+fare la descrizione vhdl
+simulazione behavioral
+sintesi-> inserire constraint sul clock
+implementazione(Synthesis)->Report di utilizzo(LUT, FFs, WNS)
+generare il report power-> dissipazione dinamica e statica 
+
+DEADLINE--->20/12/2026
+
+
+2 progetto:
+VHDL Testbench 
+un circuito che riceve 6 input somma a 16 bit 2s complement
+Pipeline(numero di registri sufficienti per garantire la massima efficienza)
+Simulazione logica post-Synthesis, post-Implementetion
+Risorse, potenza
+
+DEADLINE--->07/01/2027
